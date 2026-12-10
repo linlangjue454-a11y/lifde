@@ -25,7 +25,7 @@ export interface Project {
   upstream?: { label: string; url: string };
 }
 
-export const projects: Project[] = [
+const projectCatalog: Project[] = [
   {
     id: 'pixelle-studio', number: '01', name: '多模态视频创作工作台', english: 'PIXELLE STUDIO',
     category: '内容与多模态', maturity: '实践与实现', status: '开源二次开发 · 已有成片实测', period: '2026.12', accent: 'orange',
@@ -105,27 +105,29 @@ export const projects: Project[] = [
     flow: ['保存文案', '范围过滤', '语义召回', '句段对照', '修改与复检'], related: ['aigc-workbench', 'rag-evaluation'],
   },
   {
-    id: 'workflow-system', number: '04', name: '流程编排与权限系统', english: 'WORKFLOW ENGINEERING',
-    category: '流程与工程', maturity: '实践与实现', status: '工程实践 · 通用化复盘', period: '2026.09 — 12', accent: 'ink',
-    summary: '把多人协作中的提交、审批、交接、附件与待办，整理成状态明确、权限可校验的业务流程。',
-    role: '业务流程建模、前后端联调、权限检查与回归实践。',
-    question: '流程页面可以很快做出来，但多人同时操作时，状态、审批对象、数据可见范围和通知很容易失去一致性。',
-    decision: '流程定义、任务实例和业务数据各自有清晰职责。审批绑定本次提交的版本；界面提供操作提示，服务端执行权限与状态校验。',
+    id: 'aiplm', number: '04', name: 'AIPLM 产品生命周期管理', english: 'AIPLM / PRODUCT LIFECYCLE',
+    category: '流程与工程', maturity: '实践与实现', status: '持续迭代 · 全栈工程实践', period: '2026.09 — 12', accent: 'blue',
+    summary: '连接需求、立项、项目协作与 SKU 档案，用清晰的流程状态、版本和权限组织产品开发全过程。',
+    role: '围绕 AIPLM 的流程建模、前后端实现、接口集成与迭代验证，重点呈现个人工程判断。',
+    question: '产品开发跨越需求、评审、项目、节点资料和产品档案。信息散落在表单、附件与消息中时，参与者难以确定当前阶段、责任人和有效版本，流程变更也容易造成权限与数据口径不一致。',
+    decision: '以需求、项目、节点任务和 SKU 为清晰的业务对象，用服务端状态转换连接协作过程。项目页面负责办理与审批，SKU 看板负责汇总和追溯；AI 报告通过独立异步链路接入，并保留人工确认。',
     implementation: [
-      '将提交、撤回、驳回、重新办理与交接建模为显式状态转换；用迁移管理表结构，核对升级和回滚边界。',
-      '拆分角色权限、数据可见范围与节点操作能力，对附件、来源看板与指派动作分别检查访问边界。',
-      '通过外部待办同步推进任务分配、改派与完成，处理重复投递、错误重试与业务状态映射。',
-      '从原型切换到真实接口时逐项核对字段类型、数据来源和空态，覆盖重复点击、版本冲突与多角色协作。',
+      '需求与立项：连接提报、评审、撤回、驳回补充和立项记录，将表单、附件、审批时间线与操作入口组织在统一工作区。',
+      '项目与节点：围绕固定的流程定义组织节点实例、办理人、交付物与前后置关系；用甘特与任务视图呈现进度，区分保存草稿、审批通过和业务交接。',
+      '审批与权限：审批绑定本次提交的资料版本，分别检查角色能力、项目可见范围和节点操作权，处理指派、重新提交与并发版本冲突。',
+      'SKU 产品档案：按产品聚合定义、阶段、资料来源和流程卡点，保留来源项目与快照版本；只读看板与正式审批职责分开。',
+      '系统集成：对接登录与待办能力，使用 Outbox 消费者承接投递与重试；风险报告采用签名请求、异步查询、输入快照与人工复核。',
+      '工程落地：Vue 3 与 TypeScript 承担界面与交互，FastAPI、SQLAlchemy 和 PostgreSQL 管理业务规则与持久状态，使用 Alembic 维护数据库变更。',
     ],
     evidence: [
-      '个人实践记录包含真实接口联调、数据库迁移、多角色流程验收和权限问题修复。',
-      '复盘过状态与任务不一致、审批链接越界、指派后无法填写和附件权限等具体故障。',
-      '阶段性原型、模拟接口与真实接线分别验收，未把占位数据作为最终业务结果。',
+      '项目材料包含需求到立项的真实接口联调、数据库迁移、项目节点协作、SKU 看板和多角色权限的分阶段验证记录。',
+      '办理与审批回归覆盖提交、退回、补充重提、跨角色审核、待办取消与后序激活；并发场景核对重复任务和版本冲突。',
+      '具体故障推动了结构调整：状态与任务不一致、指派后无法填写、审批链接越界、附件缺项和聚合数据来源不明确，均转化为规则与回归检查。',
     ],
-    boundary: ['仅抽象个人理解与通用技术问题，不公开具体组织、业务规则、人员、代码或数据。', '具体流程需要按应用场景定义；这里的复盘不代表一套对外发布的通用工作流产品。'],
-    learning: '流程系统的核心是可验证的状态与责任边界。先让一条真实链路成立，再提取可复用能力。',
-    stack: ['Python', 'FastAPI', 'Vue', 'SQLAlchemy', 'RBAC'],
-    flow: ['提交与快照', '状态校验', '任务与权限', '审批 / 交接', '审计与通知'], related: ['async-reports', 'dev-harness'],
+    boundary: ['以 AIPLM 项目名呈现个人技术复盘，不公开组织名称、人员、业务素材、内部代码、接口配置和真实数据。', '不同阶段的验证范围独立记录。受控数据、HTTP 模拟投递与本地并发测试，不替代真实客户端送达、生产数据完整性和现场业务验收。', '后续系统互通仍按实际阶段推进，规划中的采购、供应链等扩展不列为已交付能力。'],
+    learning: '我对 PLM 的理解从一组管理页面，逐步转向一套围绕对象、状态、责任与版本运行的协作系统。可靠的流程能让人清楚下一步做什么，也能解释每一步为什么成立。',
+    stack: ['Vue 3', 'TypeScript', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'RBAC'],
+    flow: ['需求提报', '评审立项', '项目协作', '节点审批', 'SKU 档案'], related: ['async-reports', 'dev-harness'],
   },
   {
     id: 'async-reports', number: '05', name: '异步报告与人工复核', english: 'RELIABLE AI INTEGRATION',
@@ -144,7 +146,7 @@ export const projects: Project[] = [
     boundary: ['页面展示是通用集成方案复盘，不公开接口地址、签名配置、报告内容或业务字段。', '完成协议回归不等于所有外部服务与部署环境均已验证。'],
     learning: '“没有拿到响应”和“任务执行失败”是两种状态。保留身份和状态，才能让重试有明确语义。',
     stack: ['FastAPI', 'HMAC', '异步任务', '版本快照', '人工复核'],
-    flow: ['输入快照', '签名提交', '同号查询', '报告恢复', '人工复核'], related: ['workflow-system', 'pixelle-studio'],
+    flow: ['输入快照', '签名提交', '同号查询', '报告恢复', '人工复核'], related: ['aiplm', 'pixelle-studio'],
   },
   {
     id: 'document-benchmark', number: '06', name: '复杂文档解析评测', english: 'DOCUMENT INTELLIGENCE',
@@ -176,7 +178,7 @@ export const projects: Project[] = [
     boundary: ['当前提供本地 CLI 和模型无关协议，未实现模型 API 的自动编排与自动重试。', '多角色流程是可选的工程组织方式，仍需人工审核关键变更。'],
     learning: 'Agent 能力的可用上限，也取决于环境是否能给出清晰上下文、可恢复状态和可信的完成证据。',
     stack: ['Python CLI', 'PowerShell', 'Git worktree', '任务状态机'],
-    flow: ['任务与范围', '认领与隔离', '执行与检查点', '审查与验证', '交接 / 恢复'], related: ['workflow-system', 'research-agent'],
+    flow: ['任务与范围', '认领与隔离', '执行与检查点', '审查与验证', '交接 / 恢复'], related: ['aiplm', 'research-agent'],
   },
   {
     id: 'research-agent', number: '08', name: '多源研究 Agent', english: 'RESEARCH SYSTEM',
@@ -247,14 +249,19 @@ export const projects: Project[] = [
     boundary: ['本案例属于设计与研究，未绑定具体业务系统、模型服务或生产数据。', '文档中的预算、效果与运行指标是待验证项，不作为已经取得的业务成果。'],
     learning: 'Agent 架构首先要明确谁拥有事实、谁能授权、状态如何恢复。平台能力应从已验证的任务中逐步提取。',
     stack: ['Agent 架构', 'PRD', 'ADR', '权限与版本'],
-    flow: ['识别目标', '读取事实', '策略校验', '人工授权', '执行回写'], related: ['workflow-system', 'dev-harness'],
+    flow: ['识别目标', '读取事实', '策略校验', '人工授权', '执行回写'], related: ['aiplm', 'dev-harness'],
   },
 ];
+
+export const projects: Project[] = [
+  projectCatalog.find(project => project.id === 'aiplm')!,
+  ...projectCatalog.filter(project => project.id !== 'aiplm'),
+].map((project, index) => ({ ...project, number: String(index + 1).padStart(2, '0') }));
 
 export const categories: Category[] = ['内容与多模态', '检索与评估', '流程与工程'];
 
 export const principles = [
-  { number: '01', title: '先定义闭环，再选择模型', detail: '把输入、状态、输出和人工确认点写清楚，从一条真实任务开始。', project: 'pixelle-studio', label: '图片到成片的任务设计' },
+  { number: '01', title: '先让真实流程成立', detail: '明确对象、状态、责任与版本，再让页面、接口和 AI 能力进入同一条任务。', project: 'aiplm', label: 'AIPLM 从需求到产品档案' },
   { number: '02', title: '把生成结果变成可读证据', detail: '不仅返回结论，还要说明来源、比较范围与失败原因。', project: 'semantic-review', label: '相似文案的双侧对照' },
   { number: '03', title: '让失败有位置，让重试有语义', detail: '区分未响应、未受理和执行失败，保留任务身份与恢复位置。', project: 'async-reports', label: '同一请求的查询与恢复' },
   { number: '04', title: '用验证决定能说到哪一步', detail: '原型、受控测试、真实服务和发布环境，各自需要对应的证据。', project: 'document-benchmark', label: '同页对照与完整运行' },

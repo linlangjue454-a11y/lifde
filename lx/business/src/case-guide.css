@@ -1,0 +1,156 @@
+.index-reading-note { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; padding: 23px 25px; margin-top: 27px; background: white; border: 1px solid var(--line); border-radius: 10px; }
+.index-reading-note h3 { font-size: 14px; font-weight: 600; color: #6b83a4; }
+.index-reading-note p { font-size: 12px; line-height: 1.9; color: #8393ab; margin-top: 7px; }
+.method-principles .method-example { font-size: 12px; color: #8b9db8; margin-top: 10px; padding-left: 13px; border-left: 2px solid #dce7f6; }
+.about-evolution { margin-top: 59px; }
+.evolution-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 23px; }
+.evolution-grid > div { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+.evolution-grid h3 { font-size: 17px; font-weight: 600; color: #5c7395; line-height: 1.8; }
+.evolution-grid p { color: #7e90ab; font-size: 13px; line-height: 2; margin-top: 14px; }
+.evolution-grid .text-link { font-size: 11px; color: #859ec1; margin-top: 18px; }
+.case-reading-intro, .flowmap { scroll-margin-top: 110px; }
+.case-reading-intro { padding: 28px 30px; background: white; border: 1px solid var(--line); border-radius: 12px; }
+.case-audience { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; font-size: 12px; color: #7a8ba4; margin-top: 18px; }
+.case-audience > svg { color: #91a7c6; }
+.case-audience > strong { font-weight: 500; color: #526a8b; }
+.case-plain-overview { margin-top: 16px; font-size: 15px; line-height: 2; color: #5e6d82; max-width: 1080px; }
+.case-input-output { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; gap: 20px; border: 1px solid #e8edf5; border-radius: 9px; background: #f9fbfe; padding: 19px 22px; margin-top: 23px; }
+.case-input-output > div > span { font-size: 11px; color: #8ca1bf; }
+.case-input-output > div > p { font-size: 14px; color: #5f7594; margin-top: 5px; line-height: 1.9; }
+.case-input-output > svg { justify-self: center; color: #a7bcda; }
+.case-example { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 21px; }
+.case-example > span { font-size: 11px; font-weight: 500; color: #8b9bb3; }
+.case-example h3 { font-size: 18px; font-weight: 600; color: #354c6b; margin-top: 9px; }
+.case-example p { font-size: 14px; color: #6c7d95; line-height: 2; margin-top: 10px; max-width: 1100px; }
+.flowmap { margin-top: 27px; padding: 28px; border: 1px solid #dce6f4; background: white; border-radius: 12px; }
+.flowmap-heading { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+.flowmap-heading h2 { font-size: 24px; font-weight: 600; letter-spacing: -.025em; margin-top: 10px; }
+.flowmap-heading p { font-size: 13px; color: #8291a8; line-height: 1.8; margin-top: 8px; }
+.flowmap-scope { font-size: 10px; color: #8c9db7; background: #f5f8fd; border: 1px solid #e6edf7; border-radius: 5px; padding: 5px 8px; white-space: nowrap; margin-top: 3px; }
+.flowmap-track { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 24px; margin-top: 26px; }
+.flowmap-cell { position: relative; min-width: 0; }
+.flowmap-node { width: 100%; min-height: 126px; padding: 15px; border: 1px solid #e0e8f5; border-radius: 9px; background: #fafcff; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.flowmap-node:hover { border-color: #a8c2e5; }
+.flowmap-node[aria-pressed=true] { border-color: #8dafdf; background: #eef5ff; box-shadow: 0 3px 8px #3869ad08; }
+.flowmap-node-top { display: flex; width: 100%; justify-content: space-between; align-items: center; color: #9db1cf; }
+.flowmap-node-top .mono { font-size: 11px; }
+.flowmap-node > strong { font-size: 15px; color: #547199; font-weight: 600; margin-top: 9px; line-height: 1.6; }
+.flowmap-node[aria-pressed=true] > strong { color: var(--accent); }
+.flowmap-actor { color: #8a9cb8; font-size: 10px; line-height: 1.8; margin-top: 6px; }
+.flowmap-arrow { color: #adc2de; position: absolute; top: 53px; right: -21px; }
+.flowmap-detail { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: 24px; border: 1px solid #e3ebf7; border-radius: 9px; padding: 21px 23px; background: #f6f9fe; margin-top: 18px; min-height: 132px; }
+.flowmap-detail-main { display: flex; gap: 18px; }
+.flowmap-counter { font: 500 28px/1.4 Inter,sans-serif; color: #b2c5e0; }
+.flowmap-detail h3 { color: #3e5a80; font-size: 17px; font-weight: 600; line-height: 1.9; }
+.flowmap-detail h3 > span { display: inline-flex; gap: 4px; align-items: center; font-size: 10px; font-weight: 400; color: #91a4bf; margin-left: 13px; }
+.flowmap-detail p { font-size: 13px; color: #6f829e; line-height: 2; margin-top: 6px; }
+.flowmap-artifact { display: flex; align-items: flex-start; gap: 12px; border-left: 1px solid #dde7f5; padding-left: 23px; }
+.flowmap-artifact > svg { color: #8da8d0; margin-top: 5px; }
+.flowmap-artifact > div > span { font-size: 10px; color: #9cacc3; display: block; }
+.flowmap-artifact strong { display: block; color: #6a83a6; font-size: 12px; font-weight: 500; margin-top: 7px; line-height: 1.9; }
+.flowmap-detail .flowmap-path { grid-column: 1/-1; display: flex; align-items: center; gap: 8px; border-top: 1px solid #e0e9f6; padding-top: 11px; margin-top: 0; color: #7b9ac4; font-size: 11px; }
+.flowmap-support { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; margin-top: 20px; }
+.flowmap-decision, .flowmap-recovery { padding: 19px 21px; border-radius: 9px; border: 1px solid #e4ebf5; background: #fcfdff; }
+.flowmap-support-label { display: flex; align-items: center; gap: 8px; color: #90a0b8; font-size: 11px; }
+.flowmap-support-label > svg { color: #9aafd0; }
+.flowmap-decision h3 { font-size: 14px; font-weight: 500; color: #6c81a0; margin-top: 12px; line-height: 1.9; }
+.flowmap-branches { display: flex; flex-direction: column; gap: 7px; padding-left: 11px; border-left: 1px dashed #d1deef; margin-top: 12px; }
+.flowmap-branches > button { display: flex; text-align: left; align-items: center; gap: 8px; color: #6d94a0; background: #f0f7f6; border-radius: 5px; padding: 8px 10px; font-size: 11px; line-height: 1.8; }
+.flowmap-branches > button > span { flex: 1; }
+.flowmap-branches > button:last-child { background: #f6f2eb; color: #a38d6f; }
+.flowmap-branches > button:hover { outline: 1px solid currentColor; }
+.flowmap-recovery p { font-size: 12px; line-height: 2; color: #7f8fa6; margin-top: 13px; }
+.case-explanations { margin-top: 26px; border: 1px solid var(--line); border-radius: 9px; padding: 23px 25px; background: white; }
+.case-explanations > h3 { font-size: 17px; font-weight: 600; color: #526b8f; margin-bottom: 20px; }
+.case-explanations > div { border-top: 1px solid #edf1f6; padding-top: 16px; margin-top: 16px; }
+.case-explanations > div:first-of-type { border-top: none; padding-top: 0; }
+.case-explanations h4 { font-size: 14px; font-weight: 600; color: #6a7f9e; margin: 0 0 7px; }
+.case-body .case-explanations p { font-size: 13px; line-height: 2; color: #7b8ca4; }
+.completion-criteria { padding: 18px 22px; border: 1px solid #e3ebf5; border-radius: 8px; background: white; margin-bottom: 24px; }
+.completion-criteria > strong { font-size: 13px; font-weight: 600; color: #7289a8; }
+.case-body .completion-criteria > p { font-size: 13px; color: #8394ac; line-height: 2; margin-top: 7px; }
+.case-terms { border: 1px solid var(--line); border-radius: 9px; padding: 18px 23px; background: white; margin-top: 28px; }
+.case-terms > summary { cursor: pointer; color: #7188a9; font-size: 13px; font-weight: 500; line-height: 1.8; }
+.case-terms > summary > span { color: #9bacc4; font-size: 10px; font-weight: 400; float: right; }
+.case-terms dl { margin: 20px 0 0; }
+.case-terms dl > div { padding: 14px 0; border-top: 1px solid var(--line); }
+.case-terms dt { font-size: 13px; font-weight: 600; color: #6d86a9; }
+.case-terms dd { margin: 5px 0 0; font-size: 12px; color: #8295b0; line-height: 2; }
+
+@media(max-width: 1000px) {
+  .evolution-grid { gap: 17px; }
+  .evolution-grid > div { padding: 21px; }
+  .evolution-grid h3 { font-size: 15px; }
+  .flowmap { padding: 23px; }
+  .flowmap-track { gap: 17px; }
+  .flowmap-node { padding: 12px; min-height: 134px; }
+  .flowmap-node > strong { font-size: 14px; }
+  .flowmap-actor { font-size: 9px; }
+  .flowmap-arrow { right: -16px; width: 14px; }
+  .flowmap-detail { grid-template-columns: 1.5fr 1fr; gap: 18px; padding: 20px; }
+  .flowmap-detail h3 > span { margin-left: 0; display: flex; margin-top: 4px; }
+  .flowmap-artifact { padding-left: 18px; }
+  .flowmap-support { gap: 15px; }
+  .flowmap-heading h2 { font-size: 22px; }
+}
+@media(max-width: 650px) {
+  .index-reading-note { grid-template-columns: 1fr; gap: 17px; padding: 22px; margin-top: 23px; }
+  .index-reading-note > div + div { border-top: 1px solid var(--line); padding-top: 16px; }
+  .about-evolution { margin-top: 37px; }
+  .evolution-grid { grid-template-columns: 1fr; gap: 18px; }
+  .evolution-grid > div { padding: 22px; }
+  .evolution-grid h3 { font-size: 18px; }
+  .case-reading-intro, .flowmap { scroll-margin-top: 130px; }
+  .case-reading-intro { padding: 23px 21px; }
+  .case-audience { font-size: 11px; gap: 7px; }
+  .case-audience strong { width: 100%; margin-left: 22px; }
+  .case-plain-overview { font-size: 14px; line-height: 2; margin-top: 17px; }
+  .case-input-output { grid-template-columns: 1fr; gap: 13px; padding: 18px; margin-top: 20px; }
+  .case-input-output > svg { transform: rotate(90deg); width: 17px; }
+  .case-input-output > div > span { font-size: 10px; }
+  .case-input-output > div > p { font-size: 13px; }
+  .case-example { padding-top: 20px; margin-top: 22px; }
+  .case-example h3 { font-size: 17px; line-height: 1.9; }
+  .case-example p { font-size: 13px; }
+  .flowmap { padding: 23px 20px; margin-top: 23px; }
+  .flowmap-heading { flex-direction: column; gap: 12px; }
+  .flowmap-heading h2 { font-size: 23px; }
+  .flowmap-heading p { font-size: 12px; }
+  .flowmap-scope { font-size: 9px; white-space: normal; }
+  .flowmap-track { grid-template-columns: 1fr; gap: 13px; margin-top: 22px; }
+  .flowmap-node { min-height: 0; display: grid; grid-template-columns: 30px 1fr; gap: 3px 10px; padding: 13px 16px; }
+  .flowmap-node-top { grid-row: 1/3; flex-direction: column; justify-content: center; gap: 4px; align-self: center; }
+  .flowmap-node > strong { font-size: 15px; margin-top: 0; }
+  .flowmap-actor { font-size: 10px; margin: 0; grid-column: 2; }
+  .flowmap-arrow { right: calc(50% - 7px); top: auto; bottom: -13px; width: 14px; height: 13px; transform: rotate(90deg); }
+  .flowmap-detail { grid-template-columns: 1fr; padding: 19px 18px; gap: 17px; margin-top: 18px; }
+  .flowmap-counter { font-size: 25px; }
+  .flowmap-detail-main { gap: 14px; }
+  .flowmap-detail h3 { font-size: 17px; }
+  .flowmap-detail h3 > span { display: flex; margin: 3px 0 0; font-size: 9px; }
+  .flowmap-detail p { font-size: 12px; line-height: 2; }
+  .flowmap-artifact { border-left: 0; border-top: 1px solid #dde7f5; padding: 14px 0 0 37px; gap: 10px; }
+  .flowmap-artifact strong { margin-top: 4px; font-size: 11px; }
+  .flowmap-support { grid-template-columns: 1fr; gap: 13px; margin-top: 17px; }
+  .flowmap-decision, .flowmap-recovery { padding: 18px; }
+  .flowmap-support-label { font-size: 10px; gap: 7px; }
+  .flowmap-decision h3 { font-size: 13px; }
+  .flowmap-branches > button { font-size: 10px; }
+  .flowmap-recovery p { font-size: 12px; }
+  .case-explanations { padding: 21px; }
+  .case-explanations > h3 { font-size: 17px; line-height: 1.9; }
+  .case-explanations h4 { font-size: 14px; }
+  .case-body .case-explanations p, .case-body .completion-criteria > p { font-size: 12px; }
+  .completion-criteria { padding: 18px 20px; }
+  .case-terms { padding: 19px 20px; }
+  .case-terms > summary { font-size: 12px; }
+  .case-terms > summary > span { float: none; display: block; font-size: 9px; margin-left: 16px; margin-top: 4px; }
+}
+@media print {
+  .case-reading-intro, .flowmap { break-inside: avoid; padding: 15px; margin-block: 18px; }
+  .flowmap-node { min-height: 90px; padding: 9px; }
+  .flowmap-detail { min-height: auto; }
+  .flowmap-detail p, .case-plain-overview, .case-example p { font-size: 9pt; }
+  .flowmap-scope { white-space: normal; }
+  .case-terms:not([open]) > dl { display: block !important; }
+}
