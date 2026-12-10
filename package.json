@@ -1,0 +1,19 @@
+{
+  "name": "lixiang-portfolio-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "workspaces": [
+    "lx/business"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=lx/business",
+    "test": "npm run test --workspace=lx/business",
+    "lint": "npm run lint --workspace=lx/business",
+    "build": "npm run build --workspace=lx/business && node scripts/prepare-site.mjs",
+    "preview": "npm run preview --workspace=lx/business"
+  }
+}

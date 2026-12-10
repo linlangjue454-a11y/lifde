@@ -2,6 +2,25 @@
 
 本网站是纯静态前端。部署目标是构建后的 `index.html`、`assets/`、`favicon.svg` 和 `project-notes.md`，不需要 Python、PHP 或模型 API。
 
+## EdgeOne Makers / Pages：从 GitHub 构建
+
+源码部署选择 `main` 分支，构建根目录为仓库根目录 `./`。项目包含根目录 `package.json`、workspace 锁文件和 `edgeone.json`，支持从根目录安装与构建。
+
+| 设置 | 值 |
+| --- | --- |
+| 源码分支 | `main` |
+| 根目录 | `./`（仓库根目录） |
+| 安装命令 | `npm ci --include=dev` |
+| 构建命令 | `npm run build` |
+| 输出目录 | `dist` |
+| Node.js | `22.21.1` |
+
+`edgeone.json` 固定上述安装、构建、输出目录与 Node 版本，覆盖平台默认值。推送修复后重新部署 `main` 的最新提交；不要重新运行历史失败提交。该站点不需要后端处理函数。
+
+若日志出现 `Could not read package.json` 且路径位于仓库根目录，说明部署的是补齐根目录入口之前的旧版本，或选错了分支。`site` 分支只保存静态文件，适用于直接上传或服务器拉取；不要对它执行 `npm install`。
+
+官方配置说明：<https://pages.edgeone.ai/document/edgeone-json>。
+
 ## 方式一：上传已经构建的发布包
 
 1. 在宝塔中打开原网站的“网站目录”，确认当前实际指向的目录。
@@ -36,13 +55,13 @@ git pull --ff-only origin site
 
 ```sh
 git clone https://github.com/linlangjue454-a11y/lifde.git /opt/lixiang-portfolio
-cd /opt/lixiang-portfolio/lx/business
+cd /opt/lixiang-portfolio
 npm ci
 npm test
 npm run build
 ```
 
-将网站根目录指向 `/opt/lixiang-portfolio/lx/business/dist`，或将 `dist` 内全部内容复制到已备份的网站目录。后续执行 `git pull --ff-only origin main` 再构建。构建验证环境为 Node.js 24；不要使用开发服务 `npm run dev` 作为公网生产服务。
+将网站根目录指向 `/opt/lixiang-portfolio/dist`，或将 `dist` 内全部内容复制到已备份的网站目录。后续执行 `git pull --ff-only origin main` 再构建。构建要求 Node.js 22.18+，已使用 22.21.1 验证；不要使用开发服务 `npm run dev` 作为公网生产服务。
 
 ## 子目录与缓存
 
