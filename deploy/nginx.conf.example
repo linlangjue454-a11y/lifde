@@ -1,0 +1,24 @@
+# Merge into the existing server block after checking the real domain,
+# certificate configuration, document root and any registration footer.
+# This is a configuration fragment, not a complete replacement.
+
+index index.html;
+
+location / {
+    try_files $uri $uri/ =404;
+}
+
+location = /index.html {
+    add_header Cache-Control "no-cache";
+}
+
+location /assets/ {
+    try_files $uri =404;
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+}
+
+# Keep ACME challenge paths available; deny other hidden files such as .git.
+location ~ /\.(?!well-known/) {
+    deny all;
+}
